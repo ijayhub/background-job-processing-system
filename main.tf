@@ -36,12 +36,12 @@ resource "aws_ecs_task_definition" "job_worker_task" {
   ])
 }
 #ecs task
-resource "aws_ecs_task" "run_worker" {
-  cluster         = aws_ecs_cluster.job_worker_cluster.id
-  task_definition = aws_ecs_task_definition.job_worker_task.arn
-  launch_type     = "EC2"
+# resource "aws_ecs_task" "run_worker" {
+#   cluster         = aws_ecs_cluster.job_worker_cluster.id
+#   task_definition = aws_ecs_task_definition.job_worker_task.arn
+#   launch_type     = "EC2"
 
-  network_configuration {
-    subnets = data.aws_subnets.default.ids
-  }
-}
+#   network_configuration {
+#     subnets = data.aws_subnets.default.ids
+#   }
+# }
